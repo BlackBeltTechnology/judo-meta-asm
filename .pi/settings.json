@@ -1,9 +1,9 @@
 {
   "worktreeInit": {
-    "gate": "test ! -d model/target",
+    "gate": "test ! -d target",
     "run": {
       "type": "script",
-      "command": "./mvnw -q dependency:go-offline"
+      "command": "./mvnw -q -DskipTests package && mkdir -p target"
     }
   },
   "flows": {
