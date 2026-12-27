@@ -34,9 +34,9 @@
                             hu.blackbelt.epsilon.runtime.execution.model.emf;resolution:=optional,
                             org.eclipse.epsilon.common.util;resolution:=optional,
                             !hu.blackbelt.judo.cli.api,
-                            com.google.common.cache;version="[27.0,32)",
-                            com.google.common.collect;version="[27.0,32)",
-                            com.google.common.base;version="[27.0,32)",
+                            com.google.common.cache;version="[30.0,34)",
+                            com.google.common.collect;version="[30.0,34)",
+                            com.google.common.base;version="[30.0,34)",
 							*
 						</Import-Package>
 						<Export-Package>
