@@ -102,7 +102,7 @@ graph LR
         EMF["Eclipse EMF Ecore<br/><i>metamodel foundation</i>"]
         EPSILON["Epsilon Runtime<br/><i>EVL validation engine</i>"]
         TYCHO["Tycho 4.0.13<br/><i>Eclipse build integration</i>"]
-        LOMBOK["Lombok 1.18.34<br/><i>boilerplate reduction</i>"]
+        LOMBOK["Lombok 1.18.48<br/><i>boilerplate reduction</i>"]
         XTEXT["Xtext / MWE2<br/><i>code generation</i>"]
     end
     subgraph JUDO Platform
