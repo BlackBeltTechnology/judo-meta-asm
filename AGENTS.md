@@ -226,7 +226,7 @@ behaviour is recorded here.
 - **Eclipse EMF Ecore** — metamodel foundation
 - **Tycho 4.0.13** — Eclipse plugin/feature/site build integration with Maven
 - **Epsilon Runtime** — EVL (Epsilon Validation Language) validation engine; `model` declares `epsilon-runtime-execution` `provided` (optional, only `AsmEpsilonValidator` needs it; callers declare Epsilon themselves, not transitive). See change: split-etl-artifacts.
-- **Lombok 1.18.34** — boilerplate reduction (delomboked for Eclipse/Tycho compatibility)
+- **Lombok 1.18.48** — boilerplate reduction (delomboked for Eclipse/Tycho compatibility)
 - **Xtext 2.39.0 / MWE2** — code generation workflow for builders and helpers
 - **judo-cli-api** — CLI integration SPI (ModelValidator, FqnResolver)
 - **Guava** — `LoadingCache` backing `AsmUtilsCache`
@@ -235,7 +235,7 @@ behaviour is recorded here.
 - **Maven 3.9.4+** with Maven Wrapper (`./mvnw`)
 - **JUnit 5.9.1** with **Hamcrest 2.2** matchers for unit testing
 - **Pax Exam 4.13.5** with **Apache Karaf 4.4.7** for OSGi integration testing
-- **JaCoCo 0.8.12** — code coverage
+- **JaCoCo 0.8.16** — code coverage
 - **SonarQube** — static analysis (via sonar-maven-plugin 3.9.1)
 - **flatten-maven-plugin** — CI-friendly version resolution (`${revision}`)
 
