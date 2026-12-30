@@ -213,7 +213,7 @@ graph LR
         EMF["Eclipse EMF Ecore"]
         EPSILON["Epsilon Runtime"]
         TYCHO["Tycho 4.0.13"]
-        KARAF["Apache Karaf 4.4.7"]
+        KARAF["Apache Karaf 4.5.1"]
         PAX["Pax Exam 4.13.5"]
     end
     subgraph "JUDO Platform"
