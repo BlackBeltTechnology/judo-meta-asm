@@ -295,3 +295,13 @@ ASM-specific metadata is stored in Ecore's `EAnnotation` mechanism under the nam
 - [README](README.md) — project introduction, module overview, architecture diagrams
 - [CONTRIBUTING](CONTRIBUTING.md) — development setup, code structure, troubleshooting, submission guidelines
 - [CI Flow](.github/CIFLOW.md) — branch strategy, version numbers, GitHub Actions workflows
+
+<!-- dox-check -->
+## Pull request check for `AGENTS.md` rows
+
+A check fails a pull request when a changed file's row was not updated, a file has no row, or a row names a
+missing file. Run it before you push: `python3 .github/scripts/check-dox.py --base origin/develop`
+(`origin/master` in a repository without `develop`).
+
+Row still right after the change? Put this in the last lines of a commit message, only after reading the row:
+`Dox-Unchanged: <reason>`
