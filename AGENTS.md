@@ -30,7 +30,7 @@ module — it is the Tycho target platform working directory.
 | `model` | `eclipse-plugin` (`hu.blackbelt.judo.meta.asm.model`) | The only code-producing module. Carries `Ecore.ecore` (the metamodel the whole platform types against), the hand-written runtime (`runtime/`, `support/`), the CLI SPI implementations (`cli/`), the Java validator (`validation/`), the EMF resource-factory overrides (`org/eclipse/emf/ecore/util/`), the EVL scripts, and the MWE2 workflow that regenerates `src-gen/`. Tycho cannot compile Lombok, so sources are delomboked before the plugin is built; `MANIFEST.MF` (bundle `hu.blackbelt.judo.meta.asm.model`, activator `hu.blackbelt.judo.eclipse.asm.Activator`) is the authority on what this plugin exports, not the POM. |
 | `model-test` | `jar` (test only) | Executable specification of that runtime — FQN resolution, builder API, EAnnotation handling, inheritance resolution, and EVL-vs-Java validation parity. Held out of `model` so the Tycho-built plugin ships no test code; it depends on `model` as an ordinary Maven artifact, which is why it also runs under `-Dtycho.mode=maven`. |
 | `osgi` | `bundle` (Felix maven-bundle-plugin 5.1.8) | Republishes the `model` packages as a plain OSGi bundle for non-Eclipse containers and adds `AsmModelBundleTracker`. Its `Include-Resource` copies `../model/model` to `meta/asm` and `../model/src/main/epsilon/validations` to `validations` — that copy is what makes `AsmEpsilonValidator.calculateAsmValidationScriptURI()` resolve under a `jar:bundle:` URI. `hu.blackbelt.judo.cli.api` is deliberately excluded from `Import-Package`, so the CLI SPI classes are dead weight inside OSGi rather than an unresolvable wire. |
-| `osgi-itest` | `jar` (test only) | Proves the `osgi` bundle actually resolves and registers `AsmModel` services inside a real container (Pax Exam 4.13.5 driving Apache Karaf 4.4.7). Catches wiring faults — a missing `Import-Package`, a resource that did not get embedded — that no unit test can see. Needs a provisionable Maven repository, so it is the module that fails first offline. |
+| `osgi-itest` | `jar` (test only) | Proves the `osgi` bundle actually resolves and registers `AsmModel` services inside a real container (Pax Exam 4.13.5 driving Apache Karaf 4.5.1). Catches wiring faults — a missing `Import-Package`, a resource that did not get embedded — that no unit test can see. Needs a provisionable Maven repository, so it is the module that fails first offline. |
 | `feature` | `eclipse-feature` (packaging-only) | Eclipse feature `hu.blackbelt.judo.meta.asm.feature` — the installable grouping that lets Eclipse users pull the plugin in via "Install New Software". Holds `feature.xml`, `p2.inf` and the EPL-2.0 text only; no sources, so no `AGENTS.md`. |
 | `site` | `eclipse-repository` (packaging-only) | Builds the P2 update site from `category.xml`, exposing categories `asm` (the feature) and `asm_source` (`…feature.source`, produced by tycho-source-plugin). Consumed by Eclipse, never by Maven callers; no sources, so no `AGENTS.md`. |
 
@@ -234,7 +234,7 @@ behaviour is recorded here.
 ### Build & Quality
 - **Maven 3.9.4+** with Maven Wrapper (`./mvnw`)
 - **JUnit 5.9.1** with **Hamcrest 2.2** matchers for unit testing
-- **Pax Exam 4.13.5** with **Apache Karaf 4.4.7** for OSGi integration testing
+- **Pax Exam 4.13.5** with **Apache Karaf 4.5.1** for OSGi integration testing
 - **JaCoCo 0.8.16** — code coverage
 - **SonarQube** — static analysis (via sonar-maven-plugin 3.9.1)
 - **flatten-maven-plugin** — CI-friendly version resolution (`${revision}`)
